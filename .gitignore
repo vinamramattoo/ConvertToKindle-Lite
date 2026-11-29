@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Build & caches
+build/
+DerivedData/
+*.log
+
+# Sample / converted e-books
+*.epub
+*.pdf
+*.azw3
+*.mobi

@@ -1,0 +1,48 @@
+name: Release macOS App
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch epub3-kindle (arm64)
+        run: |
+          mkdir -p bin
+          if [ ! -f bin/epub3-kindle ]; then
+            URL=$(curl -fsSL https://api.github.com/repos/cbz-tools/Epub3-Kindle/releases/latest \
+              | python3 -c "import sys, json; data = json.load(sys.stdin); print(next(a['browser_download_url'] for a in data['assets'] if 'macos-arm64' in a['name']))")
+            curl -fsSL -o bin/epub3-kindle.tar.gz "$URL"
+            tar -xzf bin/epub3-kindle.tar.gz -C bin/
+            rm -f bin/epub3-kindle.tar.gz bin/CHANGELOG.md bin/README.ja.md bin/README.md
+            chmod 755 bin/epub3-kindle
+          fi
+
+      - name: Build ConvertToKindle Lite.app
+        run: ./build.sh
+
+      - name: Run E2E self-test
+        run: '"build/ConvertToKindle Lite.app/Contents/MacOS/ConvertToKindle Lite" --e2e'
+
+      - name: Package zip
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent \
+            "build/ConvertToKindle Lite.app" \
+            "build/ConvertToKindle-Lite-macos-arm64.zip"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/ConvertToKindle-Lite-macos-arm64.zip
+          generate_release_notes: true
