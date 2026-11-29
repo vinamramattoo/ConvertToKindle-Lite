@@ -12,7 +12,7 @@ A lightweight (~2.8 MB) native macOS (Apple Silicon) app to convert EPUB and PDF
 
 ## Install (Prebuilt)
 
-Download `.dmg` or `.zip` from **Releases**, move `ConvertToKindle Lite.app` to **Applications**, and on first launch **Right-click → Open** (or run `xattr -cr "/Applications/ConvertToKindle Lite.app"`).
+Download `ConvertToKindle-Lite-macos-arm64.zip` from **Releases**, extract it, move `ConvertToKindle Lite.app` to **Applications**, and on first launch **Right-click → Open** (or run `xattr -cr "/Applications/ConvertToKindle Lite.app"`).
 
 ## Build from Source
 
@@ -33,10 +33,6 @@ open "build/ConvertToKindle Lite.app"
 ```bash
 "build/ConvertToKindle Lite.app/Contents/MacOS/ConvertToKindle Lite" --e2e
 ```
-
-## Releases
-
-Push a version tag (e.g., `v1.0.0`) to trigger [.github/workflows/release.yml](.github/workflows/release.yml) and publish both `ConvertToKindle-Lite-macos-arm64.zip` and `.dmg` on GitHub Releases.
 
 ## Credits
 
