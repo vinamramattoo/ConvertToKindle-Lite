@@ -35,14 +35,24 @@ jobs:
       - name: Run E2E self-test
         run: '"build/ConvertToKindle Lite.app/Contents/MacOS/ConvertToKindle Lite" --e2e'
 
-      - name: Package zip
+      - name: Package zip and dmg
         run: |
           ditto -c -k --sequesterRsrc --keepParent \
             "build/ConvertToKindle Lite.app" \
             "build/ConvertToKindle-Lite-macos-arm64.zip"
 
+          mkdir -p build/dmg-stage
+          cp -R "build/ConvertToKindle Lite.app" build/dmg-stage/
+          ln -s /Applications build/dmg-stage/Applications
+          hdiutil create -volname "ConvertToKindle Lite" \
+            -srcfolder build/dmg-stage \
+            -ov -format UDZO \
+            "build/ConvertToKindle-Lite-macos-arm64.dmg"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: build/ConvertToKindle-Lite-macos-arm64.zip
+          files: |
+            build/ConvertToKindle-Lite-macos-arm64.zip
+            build/ConvertToKindle-Lite-macos-arm64.dmg
           generate_release_notes: true
